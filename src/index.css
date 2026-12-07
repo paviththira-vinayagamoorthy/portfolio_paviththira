@@ -1,18 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..600;1,500..600&family=DM+Sans:wght@400..700&display=swap');
+
 :root {
-  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-  color: #111;
-  background: #fff;
+  --paper: #FAF7F2;
+  --surface: #EFE5DF;
+  --accent: #762D40;
+  --rose: #C99CA7;
+  --ink: #292323;
+  --muted: #756B68;
+  --white: #FFFFFF;
+  --accent-deep: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  --line: color-mix(in srgb, var(--muted) 28%, var(--paper));
+  --line-strong: color-mix(in srgb, var(--accent) 34%, var(--surface));
+  --shadow: 0 4px 13px color-mix(in srgb, var(--ink) 9%, transparent);
+  --radius: 11px;
+  --radius-small: 7px;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --header-height: 64px;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin: 0; min-width: 320px; background: #fff; }
-button, a { color: inherit; }
-button { font: inherit; }
-a { text-decoration: none; }
-img, canvas, svg { display: block; }
-::selection { color: #fff; background: #111; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 1rem); }
+body { margin: 0; font-size: 15px; line-height: 1.55; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.05; }
+h2 { font-size: clamp(34px, 4.2vw, 52px); letter-spacing: -.025em; }
+h3, h4 { line-height: 1.25; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--white); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
